@@ -65,13 +65,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 .sres mark{background:none;color:var(--text);font-weight:600;text-decoration:underline}
 .sres p{margin:10px 14px;font-size:var(--t-ui);color:var(--more)}
 .wr{display:flex;align-items:center;gap:clamp(16px,2.6vw,50px);white-space:nowrap}
-.tgl{width:66px;height:31px;min-height:0;padding:0;border:0;border-radius:16px;position:relative;flex:none}
-.tgl img{position:absolute;inset:0;width:66px;height:31px;display:block}
-.tgl .dk{display:none}
-:root[data-theme=dark] .tgl{box-shadow:0 0 0 1px var(--sep)}
-@media (prefers-color-scheme:dark){:root:not([data-theme]) .tgl{box-shadow:0 0 0 1px var(--sep)}}
-:root[data-theme=dark] .tgl .lt{display:none}:root[data-theme=dark] .tgl .dk{display:block}
-@media (prefers-color-scheme:dark){:root:not([data-theme]) .tgl .lt{display:none}:root:not([data-theme]) .tgl .dk{display:block}}
+.tgl{width:40px;height:40px;min-height:0;padding:0;border:.5px solid var(--sep);border-radius:50%;display:grid;place-items:center;flex:none;color:var(--text)}
+.tgl:hover{background:var(--hl)}
+.tgl svg{width:20px;height:20px}
+.tgl .ic-sun{display:none}
+:root[data-theme=dark] .tgl .ic-moon{display:none}:root[data-theme=dark] .tgl .ic-sun{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .tgl .ic-moon{display:none}:root:not([data-theme]) .tgl .ic-sun{display:block}}
 .wr a,.wr .hl{font:400 var(--t-ui)/1.15 var(--f);color:var(--text);border:0;min-height:0;padding:0;border-radius:0;background:none}
 .wr a:hover,.wr .hl:hover{text-decoration:underline}
 
@@ -79,9 +78,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 .tabs{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:clamp(28px,5.9vw,115px) var(--padR) 0 calc(var(--padL) + var(--colL) + var(--gap))}
 .tabs div{display:flex;gap:clamp(8px,1.04vw,20px);flex-wrap:wrap}
 .tabs a{display:inline-flex;align-items:center;padding:5px;border:.5px solid transparent;border-radius:var(--r-s);font:400 var(--t-ui)/1.15 var(--f);color:var(--text)}
-.tabs a.on{border-color:var(--el)}
-.tabs a:hover{text-decoration:none;border-color:var(--sep)}
-.tabs a.on:hover{border-color:var(--el)}
+.tabs a{border-color:var(--sep)}
+.tabs a:hover{text-decoration:none}
+.tabs a{padding:6px 12px}
+.tabs a:hover{border-color:var(--el);background:var(--hl)}
+body[data-page=start] .tjump{visibility:hidden}
 .tabs a[hidden]{display:none}
 
 /* ===== 본문 틀: 목차 + 문서 ===== */
@@ -301,7 +302,8 @@ pre.rs .s{color:var(--link)}
  .infob{float:none;width:auto;margin:0 0 28px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 }
 @media (max-width:900px){
- .wh{grid-template-columns:auto minmax(0,1fr);row-gap:14px}
+ .wh{grid-template-columns:minmax(0,1fr);row-gap:14px}
+ .wh-sp{display:none}
  .logo{margin-left:0}
  .wr{grid-column:1/-1;justify-content:flex-end;order:-1}
  .tabs{padding-left:var(--padL)}
@@ -324,7 +326,7 @@ pre.rs .s{color:var(--link)}
 </head>
 <body data-page="start">
 <header class="wh">
- <a class="logo" href="#start" aria-label="처음 배우는 Rust 표지"><span>R</span></a>
+ <span class="wh-sp" aria-hidden="true"></span>
  <div class="search" role="search">
   <form autocomplete="off">
    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20.5 20.5l-4.6-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -334,14 +336,14 @@ pre.rs .s{color:var(--link)}
   <div class="sres" id="sres" role="listbox" hidden></div>
  </div>
  <div class="wr">
-  <button class="tgl" type="button" aria-label="어두운 화면" aria-pressed="false"><img class="lt" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjY2IiBoZWlnaHQ9IjMxIiB2aWV3Qm94PSIwIDAgNjYgMzEiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJUb2dnbGUiPgo8cmVjdCBpZD0iQmFja2dyb3VuZCIgd2lkdGg9IjY2IiBoZWlnaHQ9IjMxIiByeD0iMTUuNSIgZmlsbD0iI0VERURFRCIvPgo8ZWxsaXBzZSBpZD0iVGh1bWIiIGN4PSIxNS4zNDg4IiBjeT0iMTUuNSIgcng9IjEzLjgxNCIgcnk9IjEzLjk1IiBmaWxsPSIjQkJCQkJCIi8+CjwvZz4KPC9zdmc+Cg==" alt="" width="66" height="31"><img class="dk" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjY2IiBoZWlnaHQ9IjMxIiB2aWV3Qm94PSIwIDAgNjYgMzEiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJUb2dnbGUiPgo8cmVjdCBpZD0iQmFja2dyb3VuZCIgeD0iMC4yNSIgeT0iMC4yNSIgd2lkdGg9IjY1LjUiIGhlaWdodD0iMzAuNSIgcng9IjE1LjI1IiBmaWxsPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIwLjUiIHN0cm9rZT0iYmxhY2siLz4KPGVsbGlwc2UgaWQ9IlRodW1iIiBjeD0iNTAuNjUxMiIgY3k9IjE1LjUiIHJ4PSIxMy44MTQiIHJ5PSIxMy45NSIgZmlsbD0id2hpdGUiLz4KPC9nPgo8L3N2Zz4K" alt="" width="66" height="31"></button>
   <a href="#cheatsheet">문법 요약표</a>
   <a href="#glossary">용어집</a>
+  <button class="tgl" type="button" aria-label="어두운 화면으로 바꾸기" title="화면 밝기 바꾸기" aria-pressed="false"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
  </div>
 </header>
 <nav class="tabs" aria-label="문서 탭">
- <div><a class="on" href="#start" id="tab-body">본문</a><a href="#" id="tab-lab" hidden>실습</a></div>
- <div><a class="on" href="#start" id="tab-read">읽기</a><a href="#" id="tab-prev" hidden>이전 장</a><a href="#" id="tab-next" hidden>다음 장</a></div>
+ <div class="tjump"><a href="#start" id="tab-body" title="이 장의 처음(개념 설명)으로">개념 설명</a><a href="#" id="tab-lab" hidden title="이 장의 실습 부분으로">실습</a></div>
+ <div><a href="#" id="tab-prev" hidden title="이전 장으로">← 이전 장</a><a href="#" id="tab-next" hidden title="다음 장으로">다음 장 →</a></div>
 </nav>
 <div class="cover">
  <h1>처음 배우는 Rust</h1>
@@ -406,12 +408,12 @@ pre.rs .s{color:var(--link)}
 
 <h3>화면 사용법</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>부분</th><th>하는 일</th></tr></thead><tbody>
-<tr><td>검색</td><td>맨 위 검색창에 낱말(예: <code>borrow</code>, 라이프타임, E0382)을 입력하면 그 낱말이 나오는 장이 아래에 나타납니다. 오류 번호로 찾으면 그 오류를 다룬 실습을 바로 찾을 수 있습니다. Enter나 “검색”을 누르면 첫 번째 결과로 갑니다</td></tr>
+<tr><td>검색</td><td>맨 위 검색창에 낱말(예: <code>borrow</code>, 라이프타임, E0382)을 입력하면 그 낱말이 나오는 장이 장 순서대로 아래에 나타납니다. 오류 번호로 찾으면 그 오류를 다룬 실습을 바로 찾을 수 있습니다. Enter나 “검색”을 누르면 첫 번째 결과로 갑니다</td></tr>
 <tr><td>목차</td><td>왼쪽 목차는 부별로 접고 펼 수 있습니다. 지금 읽는 장의 부는 자동으로 펼쳐집니다. 좁은 화면에서는 목차가 본문 위에 나타납니다</td></tr>
-<tr><td>탭</td><td>제목 위의 “본문 / 실습”으로 장의 처음과 실습 부분을 오가고, “이전 장 / 다음 장”으로 장을 넘깁니다</td></tr>
+<tr><td>이동 단추</td><td>제목 위 왼쪽의 “개념 설명 / 실습”은 이 장의 처음과 실습 부분으로 바로 가는 단추이고, 오른쪽의 “← 이전 장 / 다음 장 →”은 장을 넘기는 단추입니다. 표지에서는 “읽기 시작 →”으로 첫 장을 엽니다</td></tr>
 <tr><td>장 정보 상자</td><td>제목 오른쪽 회색 상자에 그 장이 속한 부, 실습 프로젝트 이름, 실행 예제와 연습 문제 수, 배울 것을 모아 두었습니다</td></tr>
 <tr><td>운영체제 선택</td><td>설치처럼 운영체제마다 다른 부분에는 Windows · macOS · Linux 단추가 있습니다. 처음에는 지금 쓰는 컴퓨터에 맞게 골라지고, 바꾸면 책 전체에 기억됩니다</td></tr>
-<tr><td>화면 모드</td><td>오른쪽 위 스위치로 밝은 화면과 어두운 화면을 바꿉니다. 고른 값은 저장됩니다</td></tr>
+<tr><td>화면 모드</td><td>맨 오른쪽 위의 해/달 아이콘으로 밝은 화면과 어두운 화면을 바꿉니다. 고른 값은 저장됩니다</td></tr>
 </tbody></table></div>
 
 <h3>실습 환경과 결과에 대해</h3>
@@ -424,7 +426,7 @@ pre.rs .s{color:var(--link)}
 <p>이 책의 실행 결과는 모두 <b>Rust 1.97.0, 에디션 2024</b>로 실제 컴파일하고 실행해서 얻은 것입니다. 다른 버전에서는 오류 메시지의 문구나 밑줄 위치가 조금 다를 수 있지만, 오류 번호(E0382 등)와 뜻은 같습니다. 결과를 같게 만들기 위해 실행할 때마다 달라지는 출력(해시맵 순서, 스레드 실행 순서, 시간)은 정렬하거나 피해서 썼습니다. 패닉 메시지의 스레드 번호와 Cargo가 출력하는 걸린 시간만은 실행할 때마다 달라집니다. 외부 크레이트(라이브러리)는 쓰지 않고 표준 라이브러리만 씁니다.</p>
 <div class="note">설치 명령 중 Windows와 macOS용은 공식 안내를 따라 정리했고, 이 책의 실행 결과는 Linux에서 얻었습니다. 프로그램의 출력은 운영체제와 관계없이 같습니다. 다만 Windows에서는 실행 파일 경로가 <code>target\debug\ch02.exe</code>처럼 표시됩니다.</div>
 
-<div class="sum"><b>핵심 정리</b><ul><li>시작하기(환경 준비) → 1부(만나기) → 2부(기본 문법) → 3부(소유권) → 4부(데이터) → 5부(오류·구조) → 6부(추상화) → 7부(더 나아가기) → 8부(프로젝트) 순서로 쌓는다</li><li>장마다 개념을 먼저 배우고(핵심 정리까지), 후반부의 실습에서 코드 → 실제 결과 → 해석 순서로 확인한다</li><li>장마다 cargo new로 프로젝트 하나를 만들고, 실습마다 src/main.rs를 바꿔 cargo run을 실행한다</li><li>결과는 모두 Rust 1.97.0, 에디션 2024로 실제 실행한 것이며, 컴파일 오류를 읽는 연습이 장마다 들어 있다</li><li>맨 위 검색창(오류 번호로도 검색 가능), 운영체제 선택 단추, 화면 모드 스위치를 활용한다</li></ul></div>
+<div class="sum"><b>핵심 정리</b><ul><li>시작하기(환경 준비) → 1부(만나기) → 2부(기본 문법) → 3부(소유권) → 4부(데이터) → 5부(오류·구조) → 6부(추상화) → 7부(더 나아가기) → 8부(프로젝트) 순서로 쌓는다</li><li>장마다 개념을 먼저 배우고(핵심 정리까지), 후반부의 실습에서 코드 → 실제 결과 → 해석 순서로 확인한다</li><li>장마다 cargo new로 프로젝트 하나를 만들고, 실습마다 src/main.rs를 바꿔 cargo run을 실행한다</li><li>결과는 모두 Rust 1.97.0, 에디션 2024로 실제 실행한 것이며, 컴파일 오류를 읽는 연습이 장마다 들어 있다</li><li>맨 위 검색창(오류 번호로도 검색 가능), 운영체제 선택 단추, 해/달 아이콘(화면 모드)를 활용한다</li></ul></div>
 <nav class="pager" aria-label="장 이동"><a class="nx" href="#setup"><small>다음</small>실습 환경 준비: rustup, VS Code, 첫 프로젝트</a></nav></section>
 <section id="setup" class="page" hidden><h2>실습 환경 준비: rustup, VS Code, 첫 프로젝트</h2><p class="lead">이 책의 모든 실습은 내 컴퓨터에 설치한 Rust로 합니다. 이 장에서 Rust 설치 도구 rustup과 편집기 VS Code를 준비하고, 첫 프로젝트를 만들어 실행해 봅니다. Windows, macOS, Linux마다 다른 부분은 운영체제를 골라 따라 하면 됩니다.</p><div class="goals"><b>이 장에서 배울 것</b><ul><li>rustup, rustc, cargo가 각각 무엇을 하는지 구분할 수 있다</li><li>내 운영체제에 Rust와 링커를 설치하고 버전을 확인할 수 있다</li><li>VS Code와 rust-analyzer로 코드 편집 환경을 갖출 수 있다</li><li>cargo new로 프로젝트를 만들고 cargo run으로 실행할 수 있다</li><li>이 책의 실습 진행 방식(장마다 프로젝트 하나, 실습마다 main.rs 바꾸기)을 안다</li></ul><a class="tolab" href="#setup-lab">실습으로 바로 가기</a></div><div class="terms"><b>먼저 알아 둘 용어</b><dl><div><dt>터미널</dt><dd>글자로 명령을 입력하는 창. Windows는 PowerShell, macOS는 ‘터미널’ 앱, Linux는 배포판의 터미널 앱</dd></div><div><dt>컴파일러 (compiler)</dt><dd>사람이 쓴 소스 코드를 컴퓨터가 바로 실행할 수 있는 기계어 프로그램으로 바꾸는 프로그램. Rust의 컴파일러는 rustc</dd></div><div><dt>링커 (linker)</dt><dd>컴파일된 조각들과 운영체제의 라이브러리를 묶어 실행 파일 하나로 만드는 프로그램. Rust는 운영체제의 링커를 빌려 씀</dd></div><div><dt>툴체인 (toolchain)</dt><dd>컴파일러, 패키지 관리자, 표준 라이브러리, 문서처럼 함께 쓰는 도구 묶음</dd></div><div><dt>크레이트 (crate)</dt><dd>Rust에서 한 번에 컴파일되는 코드 단위. 실행 파일이나 라이브러리 하나. 14장에서 자세히 다룹니다</dd></div></dl></div>
 
@@ -20038,7 +20040,8 @@ function show() {
   document.body.dataset.page = cur.dataset.pid;
   document.title = (cur.dataset.pid === 'start' ? '' : cur.querySelector('h2').textContent + ' · ') + '처음 배우는 Rust';
   const i = pages.indexOf(cur), lab = cur.querySelector('.labsec');
-  tab('body').href = tab('read').href = '#' + cur.dataset.pid;
+  tab('body').href = '#' + cur.dataset.pid;
+  tab('next').textContent = i === 0 ? '읽기 시작 →' : '다음 장 →';
   tab('lab').hidden = !lab; if (lab) tab('lab').href = '#' + lab.id;
   tab('prev').hidden = i === 0; if (i > 0) tab('prev').href = '#' + pages[i - 1].dataset.pid;
   tab('next').hidden = i === pages.length - 1; if (i < pages.length - 1) tab('next').href = '#' + pages[i + 1].dataset.pid;
@@ -20056,7 +20059,7 @@ window.addEventListener('load', () => window.scrollTo(0, 0));
 
 /* 검색 */
 const q = document.getElementById('q'), box = document.getElementById('sres');
-const textOf = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.infob, .cbh, .crumb') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }); const out = []; while (w.nextNode()) out.push(w.currentNode.nodeValue); return out.join(' ').replace(/\s+/g, ' ').trim(); };
+const textOf = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.infob, .cbh, .crumb, .pager') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }); const out = []; while (w.nextNode()) out.push(w.currentNode.nodeValue); return out.join(' ').replace(/\s+/g, ' ').trim(); };
 const idx = pages.map(p => ({ id: p.dataset.pid, title: p.querySelector('h2').textContent, text: textOf(p) }));
 let hits = [], cur = -1;
 function close() { box.hidden = true; q.setAttribute('aria-expanded', 'false'); cur = -1; }
@@ -20071,8 +20074,7 @@ function render() {
     const snip = at < 0 ? '' : (at > 30 ? '…' : '') + d.text.slice(Math.max(0, at - 30), at + w.length + 60);
     hits.push({ d, inT, n, snip });
   }
-  hits.sort((a, b) => (b.inT - a.inT) || (b.n - a.n));
-  hits = hits.slice(0, 8);
+  /* idx가 이미 장 순서이므로 정렬하지 않음 */
   box.innerHTML = hits.length ? hits.map((h, i) => `<a href="#${h.d.id}" role="option" data-i="${i}"><b>${mk(h.d.title)}</b>${h.snip ? `<small>${mk(h.snip)}</small>` : ''}</a>`).join('')
     : `<p>“${esc(w)}”이(가) 나오는 장이 없습니다.</p>`;
   box.hidden = false; q.setAttribute('aria-expanded', 'true'); cur = -1;
