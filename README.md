@@ -1,6 +1,6 @@
 # 러스트를 배워보자: 처음 배우는 Rust
 
-Python을 조금 아는 사람이 Rust의 개념을 처음부터 차근차근 익히도록 쓴 한국어 교재입니다.
+Rust의 개념을 처음부터 차근차근 익히는 한국어 교재입니다.
 
 **읽기:** https://itsdanieldev.github.io/lets-learn-rust/
 
