@@ -496,16 +496,46 @@ th{font-weight:600;border-bottom:1px solid var(--sep);background:var(--info)}
 .foot{margin:0;padding:24px var(--padR) 40px var(--padL)}
 .foot p{font:400 13px/1.6 var(--f);color:var(--more)}
 
+
+/* 사이드바(LNB): 로고 + 목차를 한 덩어리로, 왼쪽에 붙여 열고 닫음 */
+:root{--sbw:296px}
+:root.lnb-off{--sbw:64px}
+body{padding-left:var(--sbw)}
+.lnb{position:fixed;left:0;top:0;bottom:0;width:var(--sbw);z-index:35;display:flex;flex-direction:column;background:var(--page);border-right:1px solid var(--sep)}
+.lnb .brand{flex:none;height:var(--hh);padding:0 12px 0 var(--padL);border-bottom:1px solid var(--sep)}
+.lnb .toc,body[data-page=start] .lnb .toc{display:block;align-self:stretch;position:static;flex:1;height:auto;max-height:none;overflow:auto;border-right:0;padding:18px 14px 48px var(--padL)}
+:root.lnb-off .lnb .brand{padding:0;justify-content:center}
+:root.lnb-off .lnb .toc{display:none}
+.wh{grid-template-columns:minmax(0,1fr) auto}
+.wrap,:root.lnb-off .wrap,body[data-page=start] .wrap{grid-template-columns:minmax(0,1fr);padding:0 var(--padR) 0 var(--padL)}
+
+
+.lnbl{flex:none;display:grid;gap:2px;padding:10px 14px 14px var(--padL);border-top:1px solid var(--sep)}
+.lnbl a{font:500 14px/1.4 var(--f);color:var(--more);padding:6px 8px;border-radius:var(--r-s)}
+.lnbl a:hover{background:var(--hl);color:var(--text);text-decoration:none}
+:root.lnb-off .lnbl{display:none}
+/* 검색창 폭 = 본문 폭(860px), 본문과 같은 위치 */
+.wh{grid-template-columns:minmax(0,1fr) minmax(0,860px) minmax(0,1fr)}
+.wh .search{grid-column:2;max-width:none}
+.wh .wr{grid-column:3;justify-self:end}
+
 /* ===== 좁은 화면 ===== */
 @media (max-width:1100px){
  .infob{float:none;width:auto;margin:0 0 28px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 }
 @media (max-width:900px){
  .wh{grid-template-columns:auto minmax(0,1fr);row-gap:14px}
- .brand{grid-row:1;grid-column:1}
- .search{grid-row:2;grid-column:1/-1}
+ .wh .search{grid-row:1;grid-column:1}
+ body,:root.lnb-off body{padding-left:0}
+ .lnb{position:static;width:auto;border-right:0;border-bottom:1px solid var(--sep)}
+ .lnb .brand{height:56px}
+ :root.lnb-off .lnb .brand{padding:0 var(--padR) 0 var(--padL);justify-content:flex-start}
+ .lnb .toc,body[data-page=start] .lnb .toc{max-height:60vh;padding:8px var(--padR) 16px var(--padL);border-bottom:0;margin:0}
  .logo{margin-left:0}
  .wr{grid-row:1;grid-column:2;justify-content:flex-end}
+ .wh{grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
+ .wh .wr{grid-row:1;grid-column:2}
+ .lnb .toc,body[data-page=start] .lnb .toc{max-height:55vh}
  .tabs{padding-left:var(--padL)}
  .wrap{grid-template-columns:minmax(0,1fr)}
  .toc{position:static;max-height:none;height:auto;padding:12px 0 16px;border-right:0;border-bottom:1px solid var(--sep);margin-bottom:8px}
@@ -529,15 +559,19 @@ th{font-weight:600;border-bottom:1px solid var(--sep);background:var(--info)}
  .home .wm{display:none}
 }
 </style>
-<script>try{if(localStorage.getItem('rustbook:lnb')==='off')document.documentElement.classList.add('lnb-off')}catch(e){}</script>
+<script>try{const v=localStorage.getItem('rustbook:lnb');if(v?v==='off':matchMedia('(max-width:900px)').matches)document.documentElement.classList.add('lnb-off')}catch(e){}</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body data-page="start">
-<header class="wh">
+<aside class="lnb" aria-label="사이드바">
  <div class="brand">
  <a class="home" href="#start" title="처음으로(표지)" aria-label="처음 배우는 Rust, 처음으로"><span class="ic" aria-hidden="true"><span class="op"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 4.5v15" stroke="currentColor" stroke-width="1.6"/></svg></span><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#b4532a"/><path d="M9 12.5c4.2-1.6 7.8-1.1 10.4 1.1v14.6c-2.7-2-6.2-2.6-10.4-1.2z" fill="#fff"/><path d="M31 12.5c-4.2-1.6-7.8-1.1-10.4 1.1v14.6c2.7-2 6.2-2.6 10.4-1.2z" fill="#fff" fill-opacity=".78"/></svg></span><span class="wm">처음 배우는 <b>Rust</b></span></a>
  <button type="button" class="lnbtg" aria-controls="toc" aria-expanded="true" aria-label="목차 닫기" title="목차 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 4.5v15" stroke="currentColor" stroke-width="1.6"/></svg></button>
  </div>
+ <nav class="toc" id="toc" aria-label="목차"><div class="tochead"><b>목차</b><button type="button" class="tgall">모두 펼치기</button></div><details class="tg"><summary>시작하기<span class="cnt">2</span></summary><a href="#start" data-id="start"><span class="no"></span>이 책을 읽는 법</a><a href="#setup" data-id="setup"><span class="no"></span>실습 환경 준비: rustup, VS Code, 첫 프로젝트</a></details><details class="tg"><summary>1부. Rust와 만나기<span class="cnt">2</span></summary><a href="#intro" data-id="intro"><span class="no">1</span>Rust란 무엇인가</a><a href="#cargo" data-id="cargo"><span class="no">2</span>Cargo와 첫 프로그램</a></details><details class="tg"><summary>2부. 기본 문법<span class="cnt">4</span></summary><a href="#vars" data-id="vars"><span class="no">3</span>변수와 가변성</a><a href="#types" data-id="types"><span class="no">4</span>자료형</a><a href="#fn" data-id="fn"><span class="no">5</span>함수, 문장과 표현식</a><a href="#flow" data-id="flow"><span class="no">6</span>제어 흐름</a></details><details class="tg"><summary>3부. 소유권<span class="cnt">3</span></summary><a href="#ownership" data-id="ownership"><span class="no">7</span>소유권</a><a href="#borrow" data-id="borrow"><span class="no">8</span>참조와 빌림</a><a href="#slices" data-id="slices"><span class="no">9</span>슬라이스와 문자열</a></details><details class="tg"><summary>4부. 데이터 다루기<span class="cnt">3</span></summary><a href="#structs" data-id="structs"><span class="no">10</span>구조체와 메서드</a><a href="#enums" data-id="enums"><span class="no">11</span>열거형과 패턴 매칭</a><a href="#collections" data-id="collections"><span class="no">12</span>컬렉션: Vec, String, HashMap</a></details><details class="tg"><summary>5부. 오류와 코드 구조<span class="cnt">3</span></summary><a href="#errors" data-id="errors"><span class="no">13</span>오류 처리: panic!과 Result</a><a href="#modules" data-id="modules"><span class="no">14</span>모듈, 패키지, 크레이트</a><a href="#tests" data-id="tests"><span class="no">15</span>테스트 작성하기</a></details><details class="tg"><summary>6부. 추상화<span class="cnt">4</span></summary><a href="#generics" data-id="generics"><span class="no">16</span>제네릭</a><a href="#traits" data-id="traits"><span class="no">17</span>트레이트</a><a href="#lifetimes" data-id="lifetimes"><span class="no">18</span>라이프타임</a><a href="#closures" data-id="closures"><span class="no">19</span>클로저와 반복자</a></details><details class="tg"><summary>7부. 더 나아가기<span class="cnt">2</span></summary><a href="#smart" data-id="smart"><span class="no">20</span>스마트 포인터: Box, Rc, RefCell</a><a href="#concurrency" data-id="concurrency"><span class="no">21</span>동시성 기초: 스레드, 채널, Mutex</a></details><details class="tg"><summary>8부. 실습 프로젝트 · 기초<span class="cnt">3</span></summary><a href="#proj1" data-id="proj1"><span class="no">22</span>프로젝트 1: 단어 빈도 분석기</a><a href="#proj2" data-id="proj2"><span class="no">23</span>프로젝트 2: 할 일 관리 CLI</a><a href="#proj3" data-id="proj3"><span class="no">24</span>프로젝트 3: 성적 데이터 분석기</a></details><details class="tg"><summary>9부. 실습 프로젝트 · 중급<span class="cnt">3</span></summary><a href="#grep" data-id="grep"><span class="no">25</span>프로젝트 4: 미니 grep</a><a href="#http" data-id="http"><span class="no">26</span>프로젝트 5: HTTP 요청 CLI</a><a href="#calc" data-id="calc"><span class="no">27</span>프로젝트 6: 수식 계산기</a></details><details class="tg"><summary>10부. 실습 프로젝트 · 상급<span class="cnt">4</span></summary><a href="#websrv" data-id="websrv"><span class="no">28</span>프로젝트 7: 멀티스레드 웹 서버</a><a href="#redis" data-id="redis"><span class="no">29</span>프로젝트 8: 미니 Redis 서버</a><a href="#packet" data-id="packet"><span class="no">30</span>프로젝트 9: 네트워크 패킷 분석기</a><a href="#search" data-id="search"><span class="no">31</span>프로젝트 10: 교재 검색 엔진</a></details><details class="tg"><summary>11부. LLM 트랙(선택)<span class="cnt">5</span></summary><a href="#chat" data-id="chat"><span class="no">32</span>프로젝트 11: 터미널 AI 채팅</a><a href="#agent" data-id="agent"><span class="no">33</span>프로젝트 12: 도구를 쓰는 AI 에이전트</a><a href="#mcp" data-id="mcp"><span class="no">34</span>프로젝트 13: MCP 서버 만들기</a><a href="#gateway" data-id="gateway"><span class="no">35</span>프로젝트 14: LLM 게이트웨이 서버</a><a href="#qa" data-id="qa"><span class="no">36</span>프로젝트 15: 교재 Q&amp;A 챗봇</a></details><details class="tg"><summary>부록<span class="cnt">3</span></summary><a href="#glossary" data-id="glossary"><span class="no">부록 A</span>용어집</a><a href="#cheatsheet" data-id="cheatsheet"><span class="no">부록 B</span>문법 요약표</a><a href="#refs" data-id="refs"><span class="no">부록 C</span>참고 자료</a></details></nav>
+ <div class="lnbl"><a href="#cheatsheet">문법 요약표</a><a href="#glossary">용어집</a></div>
+</aside>
+<header class="wh">
  <div class="search" role="search">
   <form autocomplete="off">
    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20.5 20.5l-4.6-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -547,8 +581,6 @@ th{font-weight:600;border-bottom:1px solid var(--sep);background:var(--info)}
   <div class="sres" id="sres" role="listbox" hidden></div>
  </div>
  <div class="wr">
-  <a href="#cheatsheet">문법 요약표</a>
-  <a href="#glossary">용어집</a>
   <button class="tgl" type="button" aria-label="어두운 화면으로 바꾸기" title="화면 밝기 바꾸기" aria-pressed="false"><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
  </div>
 </header>
@@ -565,7 +597,6 @@ th{font-weight:600;border-bottom:1px solid var(--sep);background:var(--info)}
  <div class="ctoc" id="cards"></div>
 </div>
 <div class="wrap">
- <nav class="toc" id="toc" aria-label="목차"><div class="tochead"><b>목차</b><button type="button" class="tgall">모두 펼치기</button></div><details class="tg"><summary>시작하기<span class="cnt">2</span></summary><a href="#start" data-id="start"><span class="no"></span>이 책을 읽는 법</a><a href="#setup" data-id="setup"><span class="no"></span>실습 환경 준비: rustup, VS Code, 첫 프로젝트</a></details><details class="tg"><summary>1부. Rust와 만나기<span class="cnt">2</span></summary><a href="#intro" data-id="intro"><span class="no">1</span>Rust란 무엇인가</a><a href="#cargo" data-id="cargo"><span class="no">2</span>Cargo와 첫 프로그램</a></details><details class="tg"><summary>2부. 기본 문법<span class="cnt">4</span></summary><a href="#vars" data-id="vars"><span class="no">3</span>변수와 가변성</a><a href="#types" data-id="types"><span class="no">4</span>자료형</a><a href="#fn" data-id="fn"><span class="no">5</span>함수, 문장과 표현식</a><a href="#flow" data-id="flow"><span class="no">6</span>제어 흐름</a></details><details class="tg"><summary>3부. 소유권<span class="cnt">3</span></summary><a href="#ownership" data-id="ownership"><span class="no">7</span>소유권</a><a href="#borrow" data-id="borrow"><span class="no">8</span>참조와 빌림</a><a href="#slices" data-id="slices"><span class="no">9</span>슬라이스와 문자열</a></details><details class="tg"><summary>4부. 데이터 다루기<span class="cnt">3</span></summary><a href="#structs" data-id="structs"><span class="no">10</span>구조체와 메서드</a><a href="#enums" data-id="enums"><span class="no">11</span>열거형과 패턴 매칭</a><a href="#collections" data-id="collections"><span class="no">12</span>컬렉션: Vec, String, HashMap</a></details><details class="tg"><summary>5부. 오류와 코드 구조<span class="cnt">3</span></summary><a href="#errors" data-id="errors"><span class="no">13</span>오류 처리: panic!과 Result</a><a href="#modules" data-id="modules"><span class="no">14</span>모듈, 패키지, 크레이트</a><a href="#tests" data-id="tests"><span class="no">15</span>테스트 작성하기</a></details><details class="tg"><summary>6부. 추상화<span class="cnt">4</span></summary><a href="#generics" data-id="generics"><span class="no">16</span>제네릭</a><a href="#traits" data-id="traits"><span class="no">17</span>트레이트</a><a href="#lifetimes" data-id="lifetimes"><span class="no">18</span>라이프타임</a><a href="#closures" data-id="closures"><span class="no">19</span>클로저와 반복자</a></details><details class="tg"><summary>7부. 더 나아가기<span class="cnt">2</span></summary><a href="#smart" data-id="smart"><span class="no">20</span>스마트 포인터: Box, Rc, RefCell</a><a href="#concurrency" data-id="concurrency"><span class="no">21</span>동시성 기초: 스레드, 채널, Mutex</a></details><details class="tg"><summary>8부. 실습 프로젝트 · 기초<span class="cnt">3</span></summary><a href="#proj1" data-id="proj1"><span class="no">22</span>프로젝트 1: 단어 빈도 분석기</a><a href="#proj2" data-id="proj2"><span class="no">23</span>프로젝트 2: 할 일 관리 CLI</a><a href="#proj3" data-id="proj3"><span class="no">24</span>프로젝트 3: 성적 데이터 분석기</a></details><details class="tg"><summary>9부. 실습 프로젝트 · 중급<span class="cnt">3</span></summary><a href="#grep" data-id="grep"><span class="no">25</span>프로젝트 4: 미니 grep</a><a href="#http" data-id="http"><span class="no">26</span>프로젝트 5: HTTP 요청 CLI</a><a href="#calc" data-id="calc"><span class="no">27</span>프로젝트 6: 수식 계산기</a></details><details class="tg"><summary>10부. 실습 프로젝트 · 상급<span class="cnt">4</span></summary><a href="#websrv" data-id="websrv"><span class="no">28</span>프로젝트 7: 멀티스레드 웹 서버</a><a href="#redis" data-id="redis"><span class="no">29</span>프로젝트 8: 미니 Redis 서버</a><a href="#packet" data-id="packet"><span class="no">30</span>프로젝트 9: 네트워크 패킷 분석기</a><a href="#search" data-id="search"><span class="no">31</span>프로젝트 10: 교재 검색 엔진</a></details><details class="tg"><summary>11부. LLM 트랙(선택)<span class="cnt">5</span></summary><a href="#chat" data-id="chat"><span class="no">32</span>프로젝트 11: 터미널 AI 채팅</a><a href="#agent" data-id="agent"><span class="no">33</span>프로젝트 12: 도구를 쓰는 AI 에이전트</a><a href="#mcp" data-id="mcp"><span class="no">34</span>프로젝트 13: MCP 서버 만들기</a><a href="#gateway" data-id="gateway"><span class="no">35</span>프로젝트 14: LLM 게이트웨이 서버</a><a href="#qa" data-id="qa"><span class="no">36</span>프로젝트 15: 교재 Q&amp;A 챗봇</a></details><details class="tg"><summary>부록<span class="cnt">3</span></summary><a href="#glossary" data-id="glossary"><span class="no">부록 A</span>용어집</a><a href="#cheatsheet" data-id="cheatsheet"><span class="no">부록 B</span>문법 요약표</a><a href="#refs" data-id="refs"><span class="no">부록 C</span>참고 자료</a></details></nav>
  <main>
 <section id="start" class="page"><nav class="pager top" aria-label="장 이동(위)"><a class="nx" href="#setup"><small>다음</small>실습 환경 준비: rustup, VS Code, 첫 프로젝트</a></nav><p class="crumb">시작하기</p><h2>이 책을 읽는 법</h2><p class="lead">Python을 조금 아는 사람이 Rust의 개념을 하나씩 쌓아 올리도록 쓴 교과서입니다. 모든 실습은 내 컴퓨터에 설치한 Rust로 직접 컴파일하고 실행하며, 책에 실린 실행 결과와 컴파일 오류는 모두 실제로 실행해서 얻은 것입니다.</p><p>Rust는 “배우기 어렵다”는 말을 자주 듣습니다. 어려운 이유는 대부분 문법이 아니라 <b>생각하는 방식</b>에 있습니다. 값의 소유자가 누구인지, 언제 정리되는지, 누가 빌려 쓰고 있는지를 Python에서는 신경 쓸 필요가 없었지만 Rust에서는 코드에 드러내야 합니다. 이 책은 그 생각을 처음부터 차근차근 설명하고, 컴파일러가 보내는 메시지를 읽고 고치는 연습을 장마다 반복합니다.</p>
 <p>각 장은 두 부분으로 나뉩니다. 앞부분에서는 교과서처럼 <b>정의 → 왜 필요한가 → 동작 방식(메모리 그림) → Python과 비교 → 흔한 실수</b> 순서로 개념을 설명하고, 핵심 정리로 마무리합니다. 뒷부분의 <b>실습</b>에서는 앞에서 배운 개념을 직접 실행해 확인합니다. 실습마다 <b>입력할 코드, 실제 실행 결과, 그 결과의 해석</b>이 차례로 이어집니다. 교재의 코드를 그대로 실행한 뒤 “바꿔 보기”를 따라 한 군데씩 고쳐 다시 실행해 보세요. 컴파일러가 무엇을 받아들이고 무엇을 거절하는지 직접 보는 것이 Rust를 가장 빨리 익히는 방법입니다.</p>
@@ -44402,7 +44433,7 @@ for (const p of pages) {
     home.setAttribute('aria-label', off ? '목차 열기' : '처음 배우는 Rust, 처음으로');
     if (save) try { localStorage.setItem(K, off ? 'off' : 'on'); } catch {}
   };
-  set((() => { try { return localStorage.getItem(K) === 'off'; } catch { return false; } })(), false);
+  set((() => { let v = null; try { v = localStorage.getItem(K); } catch {} return v ? v === 'off' : matchMedia('(max-width:900px)').matches; })(), false);
   tg.addEventListener('click', () => { set(true, true); home.focus(); });
   home.addEventListener('click', e => { if (R.classList.contains('lnb-off')) { e.preventDefault(); set(false, true); tg.focus(); } });
 }
