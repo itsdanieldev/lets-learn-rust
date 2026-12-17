@@ -44144,14 +44144,13 @@ const cards = document.getElementById('cards');
 for (const g of document.querySelectorAll('#toc details.tg')) {
   const name = g.querySelector('summary').firstChild.textContent.trim();
   const as = [...g.querySelectorAll('a')];
-  const soon = /준비|예정/.test(name) || as.every(a => /프로젝트/.test(a.textContent));
   const m = name.match(/^(\d+부|부록)\.?\s*(.*)$/);
   const head = m && m[2] ? (m[1] + ' · ' + m[2].split(':')[0]) : (m ? m[1] : name);
   const li = as.map(a => { const no = a.querySelector('.no'); const t = a.textContent.replace(no ? no.textContent : '', '').trim();
-    return `<li>${no ? `<span class="n">${esc(no.textContent)}</span>` : ''}<a href="${a.getAttribute('href')}">${esc(t)}</a></li>`; }).join('');
+    return `<li>${no && no.textContent ? `<span class="n">${esc(no.textContent)}</span>` : ''}<a href="${a.getAttribute('href')}">${esc(t)}</a></li>`; }).join('');
   const first = as[0].getAttribute('href');
-  const c = document.createElement('section'); c.className = 'card' + (soon ? ' later' : '');
-  c.innerHTML = `<a class="ch" href="${first}">${esc(head)}${ARROW}</a><ul>${li}</ul><a class="more" href="${first}">${soon ? '향후 업데이트 예정' : '읽기 시작'}</a>`;
+  const c = document.createElement('section'); c.className = 'card';
+  c.innerHTML = `<a class="ch" href="${first}">${esc(head)}${ARROW}</a><ul>${li}</ul><a class="more" href="${first}">읽기 시작</a>`;
   cards.appendChild(c);
 }
 
