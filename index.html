@@ -621,21 +621,85 @@ body{padding-left:var(--sbw)}
 <p>변수, 조건문, 반복문, 함수, 리스트와 딕셔너리 정도의 Python 지식을 전제로 합니다. 설명 곳곳에 Python 코드와 비교하는 표가 있습니다. 포인터나 메모리 관리는 몰라도 됩니다. 필요한 만큼 이 책에서 설명합니다.</p>
 
 <h3>책의 구성</h3>
-<div class="scroll"><table class="stack"><thead><tr><th>부</th><th>장</th><th>무엇을 배우나</th></tr></thead><tbody>
-<tr><td>시작하기</td><td>실습 환경 준비</td><td>운영체제별 rustup 설치, VS Code와 rust-analyzer, 첫 프로젝트</td></tr>
-<tr><td>1부. Rust와 만나기</td><td>1~2장</td><td>Rust가 푸는 문제, 메모리 관리 방식, 오류 메시지 읽기, Cargo와 println!, 입력 받기</td></tr>
-<tr><td>2부. 기본 문법</td><td>3~6장</td><td>변수와 가변성, 자료형, 함수·문장·표현식, if·loop·while·for</td></tr>
-<tr><td>3부. 소유권</td><td>7~9장</td><td>소유권과 이동, 참조와 빌림, 슬라이스와 문자열</td></tr>
-<tr><td>4부. 데이터 다루기</td><td>10~12장</td><td>구조체와 메서드, 열거형과 패턴 매칭(Option), Vec·String·HashMap</td></tr>
-<tr><td>5부. 오류와 코드 구조</td><td>13~15장</td><td>panic!과 Result, ? 연산자, 모듈과 크레이트, 테스트</td></tr>
-<tr><td>6부. 추상화</td><td>16~19장</td><td>제네릭, 트레이트, 라이프타임, 클로저와 반복자</td></tr>
-<tr><td>7부. 더 나아가기</td><td>20~21장</td><td>Box·Rc·RefCell, 스레드·채널·Mutex</td></tr>
-<tr><td>8부. 실습 프로젝트 · 기초</td><td>22~24장</td><td>단어 빈도 분석기, 할 일 관리 CLI, 성적 데이터 분석기를 단계별로 완성</td></tr>
-<tr><td>9부. 실습 프로젝트 · 중급</td><td>25~27장</td><td>미니 grep, HTTP 요청 CLI, 수식 계산기</td></tr>
-<tr><td>10부. 실습 프로젝트 · 상급</td><td>28~31장</td><td>멀티스레드 웹 서버, 미니 Redis 서버, 네트워크 패킷 분석기, 교재 검색 엔진</td></tr>
-<tr><td>11부. LLM 트랙(선택)</td><td>32~36장</td><td>터미널 AI 채팅, 도구를 쓰는 AI 에이전트, MCP 서버, LLM 게이트웨이, 교재 Q&amp;A 챗봇. LLM API가 있는 독자를 위한 추가 실습</td></tr>
-<tr><td>부록</td><td>A~C</td><td>용어집, 문법 요약표, 참고 자료</td></tr>
-</tbody></table></div>
+<p><b>시작하기</b></p>
+<ul>
+<li><a href="#setup">실습 환경 준비: rustup, VS Code, 첫 프로젝트</a></li>
+</ul>
+<p><b>1부. Rust와 만나기</b></p>
+<ul>
+<li><a href="#intro">1장. Rust란 무엇인가</a></li>
+<li><a href="#cargo">2장. Cargo와 첫 프로그램</a></li>
+</ul>
+<p><b>2부. 기본 문법</b></p>
+<ul>
+<li><a href="#vars">3장. 변수와 가변성</a></li>
+<li><a href="#types">4장. 자료형</a></li>
+<li><a href="#fn">5장. 함수, 문장과 표현식</a></li>
+<li><a href="#flow">6장. 제어 흐름</a></li>
+</ul>
+<p><b>3부. 소유권</b></p>
+<ul>
+<li><a href="#ownership">7장. 소유권</a></li>
+<li><a href="#borrow">8장. 참조와 빌림</a></li>
+<li><a href="#slices">9장. 슬라이스와 문자열</a></li>
+</ul>
+<p><b>4부. 데이터 다루기</b></p>
+<ul>
+<li><a href="#structs">10장. 구조체와 메서드</a></li>
+<li><a href="#enums">11장. 열거형과 패턴 매칭</a></li>
+<li><a href="#collections">12장. 컬렉션: Vec, String, HashMap</a></li>
+</ul>
+<p><b>5부. 오류와 코드 구조</b></p>
+<ul>
+<li><a href="#errors">13장. 오류 처리: panic!과 Result</a></li>
+<li><a href="#modules">14장. 모듈, 패키지, 크레이트</a></li>
+<li><a href="#tests">15장. 테스트 작성하기</a></li>
+</ul>
+<p><b>6부. 추상화</b></p>
+<ul>
+<li><a href="#generics">16장. 제네릭</a></li>
+<li><a href="#traits">17장. 트레이트</a></li>
+<li><a href="#lifetimes">18장. 라이프타임</a></li>
+<li><a href="#closures">19장. 클로저와 반복자</a></li>
+</ul>
+<p><b>7부. 더 나아가기</b></p>
+<ul>
+<li><a href="#smart">20장. 스마트 포인터: Box, Rc, RefCell</a></li>
+<li><a href="#concurrency">21장. 동시성 기초: 스레드, 채널, Mutex</a></li>
+</ul>
+<p><b>8부. 실습 프로젝트 · 기초</b></p>
+<ul>
+<li><a href="#proj1">22장. 프로젝트 1: 단어 빈도 분석기</a></li>
+<li><a href="#proj2">23장. 프로젝트 2: 할 일 관리 CLI</a></li>
+<li><a href="#proj3">24장. 프로젝트 3: 성적 데이터 분석기</a></li>
+</ul>
+<p><b>9부. 실습 프로젝트 · 중급</b></p>
+<ul>
+<li><a href="#grep">25장. 프로젝트 4: 미니 grep</a></li>
+<li><a href="#http">26장. 프로젝트 5: HTTP 요청 CLI</a></li>
+<li><a href="#calc">27장. 프로젝트 6: 수식 계산기</a></li>
+</ul>
+<p><b>10부. 실습 프로젝트 · 상급</b></p>
+<ul>
+<li><a href="#websrv">28장. 프로젝트 7: 멀티스레드 웹 서버</a></li>
+<li><a href="#redis">29장. 프로젝트 8: 미니 Redis 서버</a></li>
+<li><a href="#packet">30장. 프로젝트 9: 네트워크 패킷 분석기</a></li>
+<li><a href="#search">31장. 프로젝트 10: 교재 검색 엔진</a></li>
+</ul>
+<p><b>11부. LLM 트랙(선택)</b></p>
+<ul>
+<li><a href="#chat">32장. 프로젝트 11: 터미널 AI 채팅</a></li>
+<li><a href="#agent">33장. 프로젝트 12: 도구를 쓰는 AI 에이전트</a></li>
+<li><a href="#mcp">34장. 프로젝트 13: MCP 서버 만들기</a></li>
+<li><a href="#gateway">35장. 프로젝트 14: LLM 게이트웨이 서버</a></li>
+<li><a href="#qa">36장. 프로젝트 15: 교재 Q&amp;A 챗봇</a></li>
+</ul>
+<p><b>부록</b></p>
+<ul>
+<li><a href="#glossary">부록 A. 용어집</a></li>
+<li><a href="#cheatsheet">부록 B. 문법 요약표</a></li>
+<li><a href="#refs">부록 C. 참고 자료</a></li>
+</ul>
 
 <h3>실습 프로젝트의 두 갈래</h3>
 <p>22~31장의 기본 과정은 LLM 없이 Rust만으로 끝까지 마칠 수 있습니다. 11부 LLM 트랙은 LLM API를 가진 독자가 기본 과정의 결과물을 다시 써서 더 나아가는 선택 과정입니다. 기본 과정을 먼저 끝내고 넘어가기를 권합니다. 34장 MCP 서버는 API 키 없이도 할 수 있습니다.</p>
