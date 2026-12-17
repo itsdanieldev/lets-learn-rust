@@ -70,9 +70,23 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 .home .ic{width:40px;height:40px;flex:none;display:block;transition:transform .15s}
 .home .ic svg{width:40px;height:40px;display:block}
 .home:hover .ic{transform:translateY(-1px)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.home .ic{position:relative}
+.home .op{position:absolute;inset:0;display:grid;place-items:center;border-radius:10px;background:var(--info);color:var(--text);opacity:0;transition:opacity .12s}
+.home .op svg,.lnbtg svg{width:22px;height:22px;display:block}
+.lnbtg{border:0;min-height:0;width:36px;height:36px;padding:0;display:grid;place-items:center;color:var(--more);border-radius:var(--r-s)}
+.lnbtg:hover{background:var(--info);color:var(--text)}
+:root.lnb-off{--colL:40px}
+:root.lnb-off .wrap{grid-template-columns:minmax(0,1fr)}
+:root.lnb-off .home .wm,:root.lnb-off .lnbtg,:root.lnb-off .toc{display:none}
+:root.lnb-off .home:hover .op,:root.lnb-off .home:focus-visible .op{opacity:1}
+:root.lnb-off .home:hover .ic{transform:none}
 .home .wm{font:500 clamp(15px,.95vw,17px)/1.2 var(--f);letter-spacing:-.01em}
 .home .wm b{font-weight:700;color:#b4532a}
 :root[data-theme=dark] .home .wm b{color:#e08a5c}
+mark.hit{background:#f3c98b;color:inherit;border-radius:3px;padding:0 1px;animation:hitfade 2.4s ease-out 1.2s forwards}
+:root[data-theme=dark] mark.hit{background:#8a5a1f}
+@keyframes hitfade{to{background:transparent}}
 .tgl{width:40px;height:40px;min-height:0;padding:0;border:.5px solid var(--sep);border-radius:50%;display:grid;place-items:center;flex:none;color:var(--text)}
 .tgl:hover{background:var(--hl)}
 .tgl svg{width:20px;height:20px}
@@ -150,8 +164,15 @@ body[data-page=start] .page>h2,body[data-page=start] .page>.lead{text-align:left
 /* ===== 문서 ===== */
 .page>.crumb{display:none}
 .page>h2{font:400 var(--t-title)/1.17 var(--f);margin:0;padding-bottom:clamp(14px,1.3vw,25px);border-bottom:1px solid var(--sep);margin-bottom:clamp(40px,8.9vw,168px)}
-.ptoc .pth{display:block;text-align:center;font:400 var(--t-sub)/1.25 var(--f);margin-bottom:clamp(12px,1.4vw,22px)}
-.ptc+.ptc{margin-top:clamp(14px,1.3vw,22px)}
+.page>h2:has(+.ptoc){margin-bottom:clamp(20px,1.8vw,32px)}
+.infob.ptoc{float:none;clear:none;width:auto;display:block;margin:0 0 clamp(28px,2.6vw,48px);background:var(--info);border-radius:var(--r-l);padding:0}
+.ptoc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:clamp(12px,1vw,18px) clamp(18px,1.67vw,32px);font:500 var(--t-sub)/1.25 var(--f);border-radius:var(--r-l)}
+.ptoc>summary::-webkit-details-marker{display:none}
+.ptoc>summary::before{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;margin-right:4px;flex:none}
+.ptoc[open]>summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+.ptoc>summary:hover{color:var(--link)}
+.ptoc>summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.ptcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,2vw,40px);padding:0 clamp(18px,1.67vw,32px) clamp(16px,1.5vw,28px)}
 .ptc>b{display:block;font:500 var(--t-small)/1.4 var(--f);color:var(--more);letter-spacing:.02em;margin-bottom:6px}
 .ptoc ol{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--sep)}
 .ptoc li{margin:0;padding:3px 0;line-height:1.45;font-size:var(--t-ui)}
@@ -331,7 +352,7 @@ pre.rs .s{color:var(--link)}
 }
 @media (max-width:900px){
  .wh{grid-template-columns:auto minmax(0,1fr);row-gap:14px}
- .home{grid-row:1;grid-column:1}
+ .brand{grid-row:1;grid-column:1}
  .search{grid-row:2;grid-column:1/-1}
  .logo{margin-left:0}
  .wr{grid-row:1;grid-column:2;justify-content:flex-end}
@@ -351,13 +372,18 @@ pre.rs .s{color:var(--link)}
  .stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--more);font-size:13px;font-weight:500}
  .stack td:empty{display:none}
  .wr{gap:14px}
+ .home .wm{display:none}
 }
 </style>
+<script>try{if(localStorage.getItem('rustbook:lnb')==='off')document.documentElement.classList.add('lnb-off')}catch(e){}</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body data-page="start">
 <header class="wh">
- <a class="home" href="#start" title="처음으로(표지)" aria-label="처음 배우는 Rust, 처음으로"><span class="ic" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#b4532a"/><path d="M9 12.5c4.2-1.6 7.8-1.1 10.4 1.1v14.6c-2.7-2-6.2-2.6-10.4-1.2z" fill="#fff"/><path d="M31 12.5c-4.2-1.6-7.8-1.1-10.4 1.1v14.6c2.7-2 6.2-2.6 10.4-1.2z" fill="#fff" fill-opacity=".78"/></svg></span><span class="wm">처음 배우는 <b>Rust</b></span></a>
+ <div class="brand">
+ <a class="home" href="#start" title="처음으로(표지)" aria-label="처음 배우는 Rust, 처음으로"><span class="ic" aria-hidden="true"><span class="op"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 4.5v15" stroke="currentColor" stroke-width="1.6"/></svg></span><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#b4532a"/><path d="M9 12.5c4.2-1.6 7.8-1.1 10.4 1.1v14.6c-2.7-2-6.2-2.6-10.4-1.2z" fill="#fff"/><path d="M31 12.5c-4.2-1.6-7.8-1.1-10.4 1.1v14.6c2.7-2 6.2-2.6 10.4-1.2z" fill="#fff" fill-opacity=".78"/></svg></span><span class="wm">처음 배우는 <b>Rust</b></span></a>
+ <button type="button" class="lnbtg" aria-controls="toc" aria-expanded="true" aria-label="목차 닫기" title="목차 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 4.5v15" stroke="currentColor" stroke-width="1.6"/></svg></button>
+ </div>
  <div class="search" role="search">
   <form autocomplete="off">
    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20.5 20.5l-4.6-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -44201,9 +44227,30 @@ for (const p of pages) {
   const sum = p.querySelector(':scope>.sum, .sum'); if (sum && !inLab(sum)) { if (!sum.id) sum.id = p.dataset.pid + '--sum'; con.push(sum); }
   const li = arr => arr.map(h => `<li><a class="ptl" href="#${h.id}">${esc(h.classList.contains('sum') ? '핵심 정리' : h.textContent.trim())}</a></li>`).join('');
   const col = (t, arr) => arr.length ? `<div class="ptc">${t ? `<b>${t}</b>` : ''}<ol>${li(arr)}</ol></div>` : '';
-  const box = document.createElement('aside'); box.className = 'infob';
-  box.innerHTML = `<nav class="ibox ptoc" aria-label="이 장의 차례"><b class="pth">이 장의 차례</b>${lab.length ? col('개념', con) + col('실습', lab) : col('', con)}</nav>`;
+  const box = document.createElement('details'); box.className = 'infob ptoc';
+  box.innerHTML = `<summary class="pth">차례</summary><nav class="ptcs" aria-label="이 장의 차례">${lab.length ? col('개념', con) + col('실습', lab) : col('', con)}</nav>`;
   p.querySelector(':scope>h2').after(box);
+}
+/* 차례를 열고 닫은 상태는 모든 장에 같이 적용하고 기억함 */
+{ const K = 'rustbook:toc', all = document.querySelectorAll('details.ptoc');
+  const st = (() => { try { return localStorage.getItem(K); } catch { return null; } })();
+  for (const d of all) {
+    d.open = st !== 'closed';
+    d.addEventListener('toggle', () => { const v = d.open ? 'open' : 'closed'; try { localStorage.setItem(K, v); } catch {} for (const o of all) if (o !== d && o.open !== d.open) o.open = d.open; });
+  } }
+
+/* 왼쪽 목차(LNB) 열고 닫기: 닫으면 로고만 남고, 로고에 마우스를 올리면 '열기' 아이콘이 보임 */
+{ const K = 'rustbook:lnb', R = document.documentElement, tg = document.querySelector('.lnbtg'), home = document.querySelector('.home');
+  const set = (off, save) => {
+    R.classList.toggle('lnb-off', off);
+    tg.setAttribute('aria-expanded', String(!off));
+    home.title = off ? '목차 열기' : '처음으로(표지)';
+    home.setAttribute('aria-label', off ? '목차 열기' : '처음 배우는 Rust, 처음으로');
+    if (save) try { localStorage.setItem(K, off ? 'off' : 'on'); } catch {}
+  };
+  set((() => { try { return localStorage.getItem(K) === 'off'; } catch { return false; } })(), false);
+  tg.addEventListener('click', () => { set(true, true); home.focus(); });
+  home.addEventListener('click', e => { if (R.classList.contains('lnb-off')) { e.preventDefault(); set(false, true); tg.focus(); } });
 }
 
 /* 탭과 화면 전환 */
@@ -44257,11 +44304,34 @@ q.addEventListener('keydown', e => {
   else if (e.key === 'ArrowUp') { e.preventDefault(); cur = Math.max(cur - 1, 0); mark(); }
   else if (e.key === 'Escape') close();
 });
+/* 검색 결과로 이동: 장을 연 뒤, 그 검색어가 처음 보이는 곳으로 스크롤하고 잠시 표시 */
+const skipEl = el => el.closest('.infob, .cbh, .crumb, .pager, .sres');
+function clearHits() { for (const m of document.querySelectorAll('mark.hit')) { const t = document.createTextNode(m.textContent); m.replaceWith(t); t.parentNode.normalize(); } }
+function reveal(pid, w) {
+  const p = pages.find(x => x.dataset.pid === pid); if (!p || !w) return;
+  const lw = w.toLowerCase();
+  const tw = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, { acceptNode: n => skipEl(n.parentElement) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  while (tw.nextNode()) {
+    const n = tw.currentNode, at = n.nodeValue.toLowerCase().indexOf(lw); if (at < 0) continue;
+    for (let d = n.parentElement.closest('details:not([open])'); d; d = d.parentElement.closest('details:not([open])')) d.open = true;
+    if (!n.parentElement.getClientRects().length) continue;   /* 다른 운영체제용 안내처럼 숨겨진 곳은 건너뜀 */
+    const r = document.createRange(); r.setStart(n, at); r.setEnd(n, at + w.length);
+    const m = document.createElement('mark'); m.className = 'hit'; r.surroundContents(m);
+    m.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    return;
+  }
+}
+function go(h) {
+  const w = q.value.trim(); clearHits(); close(); q.blur();
+  if (location.hash.slice(1) !== h.d.id) location.hash = h.d.id;
+  setTimeout(() => reveal(h.d.id, w), 120);
+}
 q.closest('form').addEventListener('submit', e => {
   e.preventDefault(); if (!q.value.trim()) return; render();
-  const h = hits[Math.max(cur, 0)]; if (h) { location.hash = h.d.id; close(); q.blur(); }
+  const h = hits[Math.max(cur, 0)]; if (h) go(h);
 });
-box.addEventListener('click', e => { if (e.target.closest('a')) close(); });
+box.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const h = hits[+a.dataset.i]; if (h) go(h); });
+window.addEventListener('hashchange', clearHits);
 document.addEventListener('click', e => { if (!e.target.closest('.search')) close(); });
 }
 </script>
