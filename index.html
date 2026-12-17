@@ -166,16 +166,16 @@ body[data-page=start] .page>h2,body[data-page=start] .page>.lead{text-align:left
 .page>h2{font:400 var(--t-title)/1.17 var(--f);margin:0;padding-bottom:clamp(14px,1.3vw,25px);border-bottom:1px solid var(--sep);margin-bottom:clamp(40px,8.9vw,168px)}
 .page>h2:has(+.ptoc){margin-bottom:clamp(20px,1.8vw,32px)}
 .infob.ptoc{float:none;clear:none;width:auto;display:block;margin:0 0 clamp(28px,2.6vw,48px);background:var(--info);border-radius:var(--r-l);padding:0}
-.ptoc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:clamp(12px,1vw,18px) clamp(18px,1.67vw,32px);font:500 var(--t-ui)/1.25 var(--f);border-radius:var(--r-l)}
+.ptoc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:clamp(12px,1vw,18px) clamp(18px,1.67vw,32px);font:500 var(--t-small)/1.25 var(--f);border-radius:var(--r-l)}
 .ptoc>summary::-webkit-details-marker{display:none}
 .ptoc>summary::before{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;margin-right:4px;flex:none}
 .ptoc[open]>summary::before{transform:rotate(45deg) translate(-2px,-2px)}
 .ptoc>summary:hover{color:var(--link)}
 .ptoc>summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .ptcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,2vw,40px);padding:0 clamp(18px,1.67vw,32px) clamp(16px,1.5vw,28px)}
-.ptc>b{display:block;font:500 clamp(12px,.75vw,14.5px)/1.4 var(--f);color:var(--more);letter-spacing:.02em;margin-bottom:6px}
+.ptc>b{display:block;font:500 clamp(11px,.69vw,13px)/1.4 var(--f);color:var(--more);letter-spacing:.02em;margin-bottom:6px}
 .ptoc ol{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--sep)}
-.ptoc li{margin:0;padding:3px 0;line-height:1.45;font-size:var(--t-small)}
+.ptoc li{margin:0;padding:2px 0;line-height:1.45;font-size:clamp(12px,.76vw,14.5px)}
 .ptoc a{color:var(--text)}
 .ptoc a:hover{color:var(--link)}
 h3[id],.sum[id]{scroll-margin-top:32px}
